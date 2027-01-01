@@ -72,3 +72,45 @@
 @media(max-width:440px){.download-home .header nav a{font-size:.81rem;padding:.45rem .52rem}.hero-actions{align-items:stretch;flex-direction:column}.hero-stats{justify-content:space-between;gap:.25rem}.hero-stats>div{padding-right:.5rem}.hero-stats>div+div{padding-left:.55rem}.hero-stats strong{font-size:1.45rem}.hero-stats span{font-size:.75rem}.study-grid{grid-template-columns:1fr}.edition-action .download-button{width:100%}.edition-note{text-align:center}.brand-icon{width:49px;height:49px}}
 
 .ministry-link{display:inline-block;margin-top:.75rem;font-weight:700;font-size:.93rem;text-underline-offset:3px}
+
+/* The download destination has a unique anchor and a single vertical track.
+   Only the two sibling edition cards share a row on sufficiently wide screens. */
+.download-home main > #study-bible-downloads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  align-items: stretch;
+  gap: 1.2rem;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+#study-bible-downloads > .section-heading,
+#study-bible-downloads > .edition-grid,
+#study-bible-downloads > .reader-panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  grid-column: 1;
+  margin: 0;
+}
+#study-bible-downloads > .section-heading { margin-bottom: .3rem; }
+#study-bible-downloads > .edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+#study-bible-downloads > .reader-panel { grid-template-columns: minmax(0,1fr) auto; }
+.reader-panel > div { min-width:0; }
+.reader-panel .download-button { max-width:100%; white-space:normal; }
+.google-play-badge-link { display:inline-flex; align-items:center; justify-content:center; flex:none; width:220px; max-width:100%; min-height:48px; border-radius:8px; text-decoration:none; }
+.google-play-badge-link img { display:block; width:100%; height:auto; object-fit:contain; }
+.edition .google-play-badge-link { width:212px; }
+.edition .edition-note { margin:0 0 .1rem 14px; }
+@media(max-width:960px) {
+  #study-bible-downloads > .reader-panel { grid-template-columns:minmax(0,1fr); gap:.85rem; }
+  .reader-panel .download-button { justify-self:start; }
+}
+@media(max-width:800px) {
+  #study-bible-downloads > .edition-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:440px) {
+  .hero-actions .google-play-badge-link { align-self:flex-start; }
+  .edition .edition-note { text-align:left; }
+}
