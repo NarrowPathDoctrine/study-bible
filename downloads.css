@@ -101,8 +101,13 @@
 .reader-panel .download-button { max-width:100%; white-space:normal; }
 .google-play-badge-link { display:inline-flex; align-items:center; justify-content:center; flex:none; width:220px; max-width:100%; min-height:48px; border-radius:8px; text-decoration:none; }
 .google-play-badge-link img { display:block; width:100%; height:auto; object-fit:contain; }
-.edition .google-play-badge-link { width:212px; }
-.edition .edition-note { margin:0 0 .1rem 14px; }
+/* The official badge contains 41px of transparent padding on each edge.
+   Normalize its visible bounds against the EPUB button, not the PNG canvas. */
+.edition .edition-action { display:flex; flex-direction:column; align-items:flex-start; gap:.75rem; }
+.edition .google-play-badge-link { position:relative; width:188px; height:56px; min-height:0; overflow:hidden; }
+.edition .google-play-badge-link img { position:absolute; left:50%; top:50%; width:114.54%; max-width:none; height:auto; transform:translate(-50%,-50%); }
+.edition .edition-action .download-button { min-height:56px; }
+.edition .edition-note { margin:0; text-align:left; }
 @media(max-width:960px) {
   #study-bible-downloads > .reader-panel { grid-template-columns:minmax(0,1fr); gap:.85rem; }
   .reader-panel .download-button { justify-self:start; }
